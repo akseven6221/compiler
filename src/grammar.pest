@@ -1,0 +1,68 @@
+// 关键字
+CONST = { "const" }
+INT = { "int" }
+VOID = { "void" }
+IF = { "if" }
+ELSE = { "else" }
+WHILE = { "while" }
+BREAK = { "break" }
+CONTINUE = { "continue" }
+RETURN = { "return" }
+
+// 运算符
+PLUS = { "+" }
+MINUS = { "-" }
+MUL = { "*" }
+DIV = { "/" }
+MOD = { "%" }
+ASSIGN = { "=" }
+EQ = { "==" }
+NEQ = { "!=" }
+LT = { "<" }
+GT = { ">" }
+LE = { "<=" }
+GE = { ">=" }
+NOT = { "!" }
+AND = { "&&" }
+OR = { "||" }
+
+// 分隔符
+L_PAREN = { "(" }
+R_PAREN = { ")" }
+L_BRACE = { "{" }
+R_BRACE = { "}" }
+L_BRACKT = { "[" }
+R_BRACKT = { "]" }
+COMMA = { "," }
+SEMICOLON = { ";" }
+
+// 标识符：以下划线或字母开头，仅包含下划线、英文字母大小写、阿拉伯数字
+IDENT = { (ASCII_ALPHA | "_") ~ (ASCII_ALPHANUMERIC | "_")* }
+
+// 整数常量
+decimal = { ASCII_NONZERO_DIGIT ~ ASCII_DIGIT* | "0" }
+octal = { "0" ~ ASCII_OCT_DIGIT+ }
+hexadecimal = { ("0x" | "0X") ~ ASCII_HEX_DIGIT+ }
+INTEGER_CONST = { hexadecimal | octal | decimal }
+
+// 空白字符
+WS = _{ (" " | "\r" | "\n" | "\t")+ }
+
+// 行注释
+LINE_COMMENT = _{ "//" ~ (!"\n" ~ ANY)* ~ "\n"? }
+
+// 多行注释
+MULTILINE_COMMENT = _{ "/*" ~ (!"*/" ~ ANY)* ~ "*/" }
+
+// 词法单元
+token = { 
+    CONST | INT | VOID | IF | ELSE | WHILE | BREAK | CONTINUE | RETURN |
+    EQ | NEQ | LE | GE | AND | OR |
+    PLUS | MINUS | MUL | DIV | MOD | ASSIGN | LT | GT | NOT |
+    L_PAREN | R_PAREN | L_BRACE | R_BRACE | L_BRACKT | R_BRACKT |
+    COMMA | SEMICOLON |
+    INTEGER_CONST | IDENT
+}
+
+// 程序入口
+program = { SOI ~ (token | WS | LINE_COMMENT | MULTILINE_COMMENT)* ~ EOI }
